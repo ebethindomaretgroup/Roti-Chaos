@@ -246,5 +246,7 @@ function endGame(){G.run=false;bgm=false;if(MGs){clearInterval(MGs.iv);MGs=null}
  const rows=IDS.map(id=>{const L=G.log.filter(l=>l.id===id),s=L.filter(l=>l.ok).length,pts=L.reduce((a,l)=>a+l.pts,0),ok=s>0;
   return '<div class="row"><div><b>'+TY[id].n+'</b><br><small>'+(L.length?'Percobaan: '+L.length+' • Poin: '+pts:'Belum muncul di sesi ini')+'<br>💡 '+TY[id].tip+'</small></div><span class="tag '+(ok?'good':'badc')+'">'+(ok?'Berhasil':'Perlu Peningkatan')+'</span></div>'}).join('');
  $('#res').innerHTML='<h2>🏁 Shift Selesai, Bos '+pname+'!</h2><p>⭐ <b>Total Skor:</b> '+G.score+'<br>🍞 <b>Roti Sukses:</b> '+(G.bread|0)+' / '+TARGET+'<br>🙂 <b>Mood Tim:</b> '+em+'<br>🎯 <b>Progress:</b> '+pr+'% ('+G.ok+'/8 misi)</p><p><b>Badge:</b><br>'+(G.badges.length?G.badges.map(b=>'<span class="bd">🏅 '+b+'</span>').join(''):'<i>Belum ada badge. Selesaikan minimal 2 mini-game!</i>')+'</p><div class="q">“Jadi pemimpin bukan soal ngerjain semuanya sendirian, tapi soal sigap nentuin prioritas dan bikin tim tetap nyaman di tengah situasi paling chaos.”</div><div class="hook">'+msg+'</div><h3>Feedback Setiap Misi</h3>'+rows+'<button class="btn" id="again">Main Lagi 🔄</button>';
- $('#again').onclick=()=>{SFX.tap();show('s3');startGame()};show('s4')}
+ $('#again').onclick=()=>{SFX.tap();show('s3');startGame()};show('s4');sendDone(pr)}
+/* ===== SCORM SIGNAL: layar hasil (tombol "Main Lagi") tampil -> misi selesai ===== */
+function sendDone(nilai){try{if(window.parent&&window.parent!==window)window.parent.postMessage({jenis:'GAME_SELESAI',nilai:nilai},'*')}catch(e){}}
 </script></body></html>
